@@ -1,0 +1,227 @@
+{
+  "model": "OpenAI Codex",
+  "feedback_prompts": [
+    {
+      "source": "本地失败用例与局部搜索结果",
+      "content": "Feedback 1: Two overlapping supports fail with distance squared 2. Which overlap limit guarantees all 16 signs can be used, and is 35 the best possible under this restriction?",
+      "result": "重合不超过两处。三元组不能重复，固定一对坐标最多出现 4 次，固定一个坐标最多出现 13 次，共至多 35 组。"
+    },
+    {
+      "source": "本地置换搜索结果",
+      "content": "Feedback 2: The symmetric 582-point set attained the radius-squared 4 limit. Can another direction be inserted after scaling the whole set to a finer integer grid, without moving any existing direction?",
+      "result": "在连续区间上检查 13765 个盒子，末端平方和上界至多为 16320/4096，小于 4。固定现有点时无法插入新方向。"
+    },
+    {
+      "source": "32 次本地搜索及独立距离检查",
+      "content": "search feedback: If a different sign selection is used for each support, could more than 582 vectors of squared norm 4 pass verification?",
+      "result": "每套全局符号最多容纳 35 个四坐标向量，每个向量计入 128 次，故总数至多 560 加 22。"
+    }
+  ],
+  "experiments": {
+    "starter": {
+      "num_points": 22,
+      "max_squared_norm": 4,
+      "min_squared_distance": 8,
+      "validity": 1.0
+    },
+    "negative_control": {
+      "supports": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ]
+      ],
+      "candidate_points": 54,
+      "error": "Minimum squared distance 2 < maximum squared norm 4",
+      "validity": 0.0
+    },
+    "local_search": {
+      "seed": 42,
+      "iteration_and_best_block_count": [
+        [
+          0,
+          28
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          2,
+          30
+        ],
+        [
+          5,
+          31
+        ],
+        [
+          9,
+          32
+        ],
+        [
+          17,
+          33
+        ],
+        [
+          104,
+          34
+        ],
+        [
+          837,
+          35
+        ]
+      ],
+      "seeds_0_to_31": {
+        "round_limit": 3000,
+        "successes": 32,
+        "median_first_hit": 380.5
+      }
+    },
+    "orbit_search": [
+      {
+        "cycle_lengths": [
+          11
+        ],
+        "admissible_orbits": 25,
+        "blocks": 33,
+        "num_points": 550
+      },
+      {
+        "cycle_lengths": [
+          5,
+          5
+        ],
+        "admissible_orbits": 60,
+        "blocks": 30,
+        "num_points": 502
+      },
+      {
+        "cycle_lengths": [
+          7
+        ],
+        "admissible_orbits": 11,
+        "blocks": 15,
+        "num_points": 262
+      },
+      {
+        "cycle_lengths": [
+          8,
+          2
+        ],
+        "admissible_orbits": 25,
+        "blocks": 34,
+        "num_points": 566
+      },
+      {
+        "cycle_lengths": [
+          9
+        ],
+        "admissible_orbits": 23,
+        "blocks": 27,
+        "num_points": 454
+      },
+      {
+        "cycle_lengths": [
+          6,
+          3,
+          2
+        ],
+        "admissible_orbits": 40,
+        "blocks": 35,
+        "num_points": 582
+      },
+      {
+        "cycle_lengths": [
+          6,
+          3
+        ],
+        "admissible_orbits": 36,
+        "blocks": 30,
+        "num_points": 502
+      },
+      {
+        "cycle_lengths": [
+          6,
+          2,
+          2
+        ],
+        "admissible_orbits": 31,
+        "blocks": 24,
+        "num_points": 406
+      },
+      {
+        "cycle_lengths": [
+          6
+        ],
+        "admissible_orbits": 21,
+        "blocks": 12,
+        "num_points": 214
+      },
+      {
+        "cycle_lengths": [
+          4,
+          4,
+          2
+        ],
+        "admissible_orbits": 66,
+        "blocks": 34,
+        "num_points": 566
+      },
+      {
+        "cycle_lengths": [
+          4,
+          4
+        ],
+        "admissible_orbits": 62,
+        "blocks": 34,
+        "num_points": 566
+      },
+      {
+        "cycle_lengths": [
+          3,
+          3,
+          3
+        ],
+        "admissible_orbits": 105,
+        "blocks": 35,
+        "num_points": 582
+      }
+    ],
+    "verification": {
+      "windows": "验证器在 Windows 上直接调用时，生成的临时脚本把路径中的反斜杠当作转义，修复路径后又遇到子进程中文路径编码不一致。verify.py 仅在运行时统一临时路径和输出编码，未改动 evaluator.py。",
+      "command": "python data/kissing_number/verify.py",
+      "num_points": 582,
+      "dimension": 11,
+      "validity": 1.0,
+      "combined_score": 0.9814502529510961,
+      "unique_points": 582,
+      "max_squared_norm": 4,
+      "min_squared_distance": 4,
+      "pairs": 169071,
+      "squared_distance_frequencies": {
+        "4": 22560,
+        "6": 28416,
+        "8": 66828,
+        "10": 28416,
+        "12": 22560,
+        "16": 291
+      }
+    },
+    "reproduce": "python data/kissing_number/explore.py",
+    "sha256": {
+      "evaluator.py": "b6b92b42cabaaee236be849bdb31f9dddcb739248e392d5d3916da72710c7262",
+      "explore.py": "9b692be3c0fe8861710db90e6306b8b348d50ffce68b77eb6f54a09c423d23c0",
+      "program.py": "86332215af87ddaccd53ae3e08dcee661ae8cbffc0de097d76c8bb2083fe98bc",
+      "verify.py": "4c846496c18c16dc517a216d2b396c500ae83c1fce0920cba62ede7eb835e613"
+    }
+  },
+  "scope": "问题 17 实验反馈与验证记录。公开版省略私人对话。"
+}

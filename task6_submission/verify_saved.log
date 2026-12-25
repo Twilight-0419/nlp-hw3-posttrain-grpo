@@ -1,0 +1,2 @@
+lr_5e-05 best 392 torch.Size([1, 8, 151936]) OK
+lr_5e-05 final 392 torch.Size([1, 8, 151936]) OK

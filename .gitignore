@@ -1,0 +1,17 @@
+.venv/
+.env
+.env.*
+.vscode/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.pt
+*.zip
+runs/
+data/math/
+tmp/
+output/
+hw3_posttrain_submission/
+results/**/*.gz
+results/**/best/
+results/**/final/

@@ -1,0 +1,21 @@
+{
+  "lr": 0.00015,
+  "loss": "grpo_clip",
+  "length": "masked_normalize",
+  "std": false,
+  "epochs": 1,
+  "batch": 128,
+  "prompt": "r1_zero",
+  "model": "./model",
+  "dataset": "gsm8k",
+  "seed": 42,
+  "validation_size": 1024,
+  "max_tokens": 1024,
+  "temperature": 1.0,
+  "lora_rank": 8,
+  "rollout": 256,
+  "micro": 2,
+  "group_size": 8,
+  "interval": 10,
+  "cliprange": 0.2
+}

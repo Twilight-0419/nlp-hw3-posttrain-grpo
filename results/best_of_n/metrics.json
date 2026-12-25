@@ -1,0 +1,47 @@
+{
+  "model": "./model",
+  "samples": 1319,
+  "baseline": "results/zero_shot.jsonl",
+  "sampling": {
+    "n": 16,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "stop": [
+      "</answer>"
+    ],
+    "include_stop_str_in_output": true,
+    "logprobs": 0,
+    "seed": 43
+  },
+  "metrics": [
+    {
+      "n": 1,
+      "pass_count": 88,
+      "best_count": 88,
+      "pass_at_n": 0.0667172100075815,
+      "best_at_n": 0.0667172100075815
+    },
+    {
+      "n": 4,
+      "pass_count": 622,
+      "best_count": 315,
+      "pass_at_n": 0.4715693707354056,
+      "best_at_n": 0.23881728582259287
+    },
+    {
+      "n": 8,
+      "pass_count": 867,
+      "best_count": 328,
+      "pass_at_n": 0.6573161485974223,
+      "best_at_n": 0.2486732373009856
+    },
+    {
+      "n": 16,
+      "pass_count": 1015,
+      "best_count": 270,
+      "pass_at_n": 0.7695223654283548,
+      "best_at_n": 0.2047005307050796
+    }
+  ]
+}
